@@ -1,0 +1,220 @@
+
+   PASS  Tests\Unit\ExampleTest
+  Γ£ô that trueΓÇª  0.02s  
+
+   PASS  Tests\Feature\ExampleTest
+  Γ£ô the applicΓÇª 0.70s  
+
+   FAIL  Tests\Feature\ProductApiTest
+  Γ£ô can list aΓÇª 0.45s  
+  Γ¿» can trackΓÇª  0.19s  
+  Γ£ô can trackΓÇª  0.05s  
+  Γ¿» can get prΓÇª 0.09s  
+  Γ£ô view failsΓÇª 0.05s  
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\FeΓÇª   
+  Failed asserting that a row in the table [product_stats] matches the attributes {
+    "product_id": 1,
+    "views_today": 2
+}.
+
+Found similar results: [
+    {
+        "product_id": 1,
+        "views_today": 1
+    }
+].
+
+  at tests\Feature\ProductApiTest.php:67
+     63Γûò 
+     64Γûò         // Tracking again should increment views
+     65Γûò         $this->postJson('/api/product/view', ['product_id' => $this->product->id]);
+     66Γûò         
+  Γ₧£  67Γûò         $this->assertDatabaseHas('product_stats', [
+     68Γûò             'product_id' => $this->product->id,
+     69Γûò             'views_today' => 2,
+     70Γûò         ]);
+     71Γûò     }
+
+  ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ  
+   FAILED  Tests\FeΓÇª   
+  Expected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.
+
+The following exception occurred during the last request:
+
+PDOException: SQLSTATE[23000]: Integrity constraint violation: 19 UNIQUE constraint failed: product_stats.product_id, product_stats.date in C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+Stack trace:
+#0 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(584): PDOStatement->execute()
+#1 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(827): Illuminate\Database\Connection->Illuminate\Database\{closure}('insert into "pr...', Array)
+#2 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(794): Illuminate\Database\Connection->runQueryCallback('insert into "pr...', Array, Object(Closure))
+#3 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(573): Illuminate\Database\Connection->run('insert into "pr...', Array, Object(Closure))
+#4 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(537): Illuminate\Database\Connection->statement('insert into "pr...', Array)
+#5 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\Processor.php(32): Illuminate\Database\Connection->insert('insert into "pr...', Array)
+#6 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(4140): Illuminate\Database\Query\Processors\Processor->processInsertGetId(Object(Illuminate\Database\Query\Builder), 'insert into "pr...', Array, 'id')
+#7 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(2235): Illuminate\Database\Query\Builder->insertGetId(Array, 'id')
+#8 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1436): Illuminate\Database\Eloquent\Builder->__call('insertGetId', Array)
+#9 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1401): Illuminate\Database\Eloquent\Model->insertAndSetId(Object(Illuminate\Database\Eloquent\Builder), Array)
+#10 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1240): Illuminate\Database\Eloquent\Model->performInsert(Object(Illuminate\Database\Eloquent\Builder))
+#11 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1219): Illuminate\Database\Eloquent\Model->save()
+#12 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php(388): Illuminate\Database\Eloquent\Builder->Illuminate\Database\Eloquent\{closure}(Object(App\Models\ProductStat))
+#13 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1218): tap(Object(App\Models\ProductStat), Object(Closure))
+#14 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(725): Illuminate\Database\Eloquent\Builder->create(Array)
+#15 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php(35): Illuminate\Database\Eloquent\Builder->Illuminate\Database\Eloquent\{closure}(Object(Illuminate\Database\SQLiteConnection))
+#16 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1958): Illuminate\Database\Connection->transaction(Object(Closure))
+#17 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(725): Illuminate\Database\Eloquent\Builder->withSavepointIfNeeded(Object(Closure))
+#18 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(712): Illuminate\Database\Eloquent\Builder->createOrFirst(Array, Array)
+#19 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php(23): Illuminate\Database\Eloquent\Builder->firstOrCreate(Array, Array)
+#20 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(2540): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'firstOrCreate', Array)
+#21 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(2556): Illuminate\Database\Eloquent\Model->__call('firstOrCreate', Array)
+#22 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\app\Http\Controllers\Api\ProductController.php(115): Illuminate\Database\Eloquent\Model::__callStatic('firstOrCreate', Array)
+#23 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\app\Http\Controllers\Api\ProductController.php(101): App\Http\Controllers\Api\ProductController->getTodayStats(Object(App\Models\Product))
+#24 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Api\ProductController->stats(1)
+#25 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Api\ProductController), 'stats')
+#26 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#27 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#28 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#29 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#33 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#34 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#35 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#36 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#37 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#38 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#39 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#40 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#41 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#42 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#44 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#47 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#49 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#51 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#53 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#54 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#55 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#56 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#57 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#58 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#59 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#60 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#61 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#62 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(573): Illuminate\Foundation\Testing\TestCase->call('GET', '/api/product/1/...', Array, Array, Array, Array, '[]')
+#63 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(381): Illuminate\Foundation\Testing\TestCase->json('GET', '/api/product/1/...', Array, Array, 0)
+#64 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\tests\Feature\ProductApiTest.php(102): Illuminate\Foundation\Testing\TestCase->getJson('/api/product/1/...')
+#65 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\ProductApiTest->test_can_get_product_stats()
+#66 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#67 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#68 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ProductApiTest))
+#69 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#70 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#71 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#72 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#73 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#74 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#75 {main}
+
+Next Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23000]: Integrity constraint violation: 19 UNIQUE constraint failed: product_stats.product_id, product_stats.date (Connection: sqlite, Database: :memory:, SQL: insert into "product_stats" ("product_id", "date", "views_today", "purchases_today", "updated_at", "created_at") values (1, 2026-03-09 00:00:00, 0, 0, 2026-03-09 08:41:23, 2026-03-09 08:41:23)) in C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+Stack trace:
+#0 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(794): Illuminate\Database\Connection->runQueryCallback('insert into "pr...', Array, Object(Closure))
+#1 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(573): Illuminate\Database\Connection->run('insert into "pr...', Array, Object(Closure))
+#2 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Connection.php(537): Illuminate\Database\Connection->statement('insert into "pr...', Array)
+#3 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Query\Processors\Processor.php(32): Illuminate\Database\Connection->insert('insert into "pr...', Array)
+#4 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Query\Builder.php(4140): Illuminate\Database\Query\Processors\Processor->processInsertGetId(Object(Illuminate\Database\Query\Builder), 'insert into "pr...', Array, 'id')
+#5 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(2235): Illuminate\Database\Query\Builder->insertGetId(Array, 'id')
+#6 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1436): Illuminate\Database\Eloquent\Builder->__call('insertGetId', Array)
+#7 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1401): Illuminate\Database\Eloquent\Model->insertAndSetId(Object(Illuminate\Database\Eloquent\Builder), Array)
+#8 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(1240): Illuminate\Database\Eloquent\Model->performInsert(Object(Illuminate\Database\Eloquent\Builder))
+#9 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1219): Illuminate\Database\Eloquent\Model->save()
+#10 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Support\helpers.php(388): Illuminate\Database\Eloquent\Builder->Illuminate\Database\Eloquent\{closure}(Object(App\Models\ProductStat))
+#11 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1218): tap(Object(App\Models\ProductStat), Object(Closure))
+#12 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(725): Illuminate\Database\Eloquent\Builder->create(Array)
+#13 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Concerns\ManagesTransactions.php(35): Illuminate\Database\Eloquent\Builder->Illuminate\Database\Eloquent\{closure}(Object(Illuminate\Database\SQLiteConnection))
+#14 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(1958): Illuminate\Database\Connection->transaction(Object(Closure))
+#15 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(725): Illuminate\Database\Eloquent\Builder->withSavepointIfNeeded(Object(Closure))
+#16 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Builder.php(712): Illuminate\Database\Eloquent\Builder->createOrFirst(Array, Array)
+#17 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Support\Traits\ForwardsCalls.php(23): Illuminate\Database\Eloquent\Builder->firstOrCreate(Array, Array)
+#18 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(2540): Illuminate\Database\Eloquent\Model->forwardCallTo(Object(Illuminate\Database\Eloquent\Builder), 'firstOrCreate', Array)
+#19 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Database\Eloquent\Model.php(2556): Illuminate\Database\Eloquent\Model->__call('firstOrCreate', Array)
+#20 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\app\Http\Controllers\Api\ProductController.php(115): Illuminate\Database\Eloquent\Model::__callStatic('firstOrCreate', Array)
+#21 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\app\Http\Controllers\Api\ProductController.php(101): App\Http\Controllers\Api\ProductController->getTodayStats(Object(App\Models\Product))
+#22 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\ControllerDispatcher.php(46): App\Http\Controllers\Api\ProductController->stats(1)
+#23 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(265): Illuminate\Routing\ControllerDispatcher->dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Api\ProductController), 'stats')
+#24 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Route.php(211): Illuminate\Routing\Route->runController()
+#25 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(822): Illuminate\Routing\Route->run()
+#26 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Routing\Router->Illuminate\Routing\{closure}(Object(Illuminate\Http\Request))
+#27 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Middleware\SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#28 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#29 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#30 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#31 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#32 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(821): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#33 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(800): Illuminate\Routing\Router->runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#34 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(764): Illuminate\Routing\Router->runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#35 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Routing\Router.php(753): Illuminate\Routing\Router->dispatchToRoute(Object(Illuminate\Http\Request))
+#36 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(200): Illuminate\Routing\Router->dispatch(Object(Illuminate\Http\Request))
+#37 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(180): Illuminate\Foundation\Http\Kernel->Illuminate\Foundation\Http\{closure}(Object(Illuminate\Http\Request))
+#38 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#39 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#40 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull->handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TransformsRequest.php(21): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#42 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest->handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings->handle(Object(Illuminate\Http\Request), Object(Closure))
+#44 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#45 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize->handle(Object(Illuminate\Http\Request), Object(Closure))
+#46 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#47 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle(Object(Illuminate\Http\Request), Object(Closure))
+#48 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\HandleCors.php(74): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#49 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\HandleCors->handle(Object(Illuminate\Http\Request), Object(Closure))
+#50 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\TrustProxies.php(58): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#51 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies->handle(Object(Illuminate\Http\Request), Object(Closure))
+#52 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#53 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle(Object(Illuminate\Http\Request), Object(Closure))
+#54 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Http\Middleware\ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#55 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding->handle(Object(Illuminate\Http\Request), Object(Closure))
+#56 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Pipeline\Pipeline.php(137): Illuminate\Pipeline\Pipeline->Illuminate\Pipeline\{closure}(Object(Illuminate\Http\Request))
+#57 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(175): Illuminate\Pipeline\Pipeline->then(Object(Closure))
+#58 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Http\Kernel.php(144): Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#59 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel->handle(Object(Illuminate\Http\Request))
+#60 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(573): Illuminate\Foundation\Testing\TestCase->call('GET', '/api/product/1/...', Array, Array, Array, Array, '[]')
+#61 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(381): Illuminate\Foundation\Testing\TestCase->json('GET', '/api/product/1/...', Array, Array, 0)
+#62 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\tests\Feature\ProductApiTest.php(102): Illuminate\Foundation\Testing\TestCase->getJson('/api/product/1/...')
+#63 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\ProductApiTest->test_can_get_product_stats()
+#64 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#65 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#66 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run(Object(Tests\Feature\ProductApiTest))
+#67 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#68 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#69 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#70 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#71 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#72 C:\Users\Elitebook\Desktop\Projects\interview\AIT\shopify-product-stats-backend\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run(Array)
+#73 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[23000]: Integrity constraint violation: 19 UNIQUE constraint failed: product_stats.product_id, product_stats.date (Connection: sqlite, Database: :memory:, SQL: insert into "product_stats" ("product_id", "date", "views_today", "purchases_today", "updated_at", "created_at") values (1, 2026-03-09 00:00:00, 0, 0, 2026-03-09 08:41:23, 2026-03-09 08:41:23))
+
+  at tests\Feature\ProductApiTest.php:104
+    100Γûò         $this->postJson('/api/product/purchase', ['product_id' => $this->product->id]);
+    101Γûò 
+    102Γûò         $response = $this->getJson("/api/product/{$this->product->id}/stats");
+    103Γûò 
+  Γ₧£ 104Γûò         $response->assertStatus(200)
+    105Γûò                  ->assertJson([
+    106Γûò                      'product_id' => $this->product->id,
+    107Γûò                      'views_today' => 3,
+    108Γûò                      'purchases_today' => 1,
+
+
+  Tests:    2 failed, 5 passed (17 assertions)
+  Duration: 1.96s
+
